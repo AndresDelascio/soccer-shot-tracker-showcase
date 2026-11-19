@@ -1,0 +1,106 @@
+# Soccer Shot Tracker
+
+Soccer Shot Tracker is a desktop application that watches a video of a shooting session and reports every shot: goal or miss, where it crossed the goal, and how fast it was.
+
+![Results screen: every shot of a session with its outcome, placement on the goal and speed](docs/images/results.png)
+
+**Version 3.10.0** · Python, OpenCV, NumPy · Windows and macOS · 953 automated tests
+
+Copyright © 2026 Andres Delascio. All rights reserved. Proprietary software.
+See [ownership and permitted use](#ownership-and-permitted-use) and [terms](LICENSE).
+
+This repository is the showcase: what the application does, how it works and what was measured. The source code is in a private repository.
+
+## Why I built it
+
+I coach soccer and I am a mechanical engineering graduate. Players and coaches usually judge a shooting session by feel. I wanted numbers: how many shots went in, where they went, how hard they were hit, and how that changes from session to session. All it should need is a phone on a tripod.
+
+## What it does
+
+1. **You pick a video** recorded on a phone or camera and click the four corners of the goal.
+2. **The application finds every kick**, follows the ball and decides the outcome: goal, miss or post/crossbar.
+3. **You get the results**: a shot table, a map of the goal with every shot on it, the picture of each shot, a speed estimate and a PDF report for the player.
+4. **The coach reviews.** The screen opens on the shots the application is least sure about, so checking a session takes minutes.
+
+| Set up a video | Every shot is tracked |
+|---|---|
+| ![Setup screen with the goal outline and the starting ball](docs/images/setup.png) | ![A shot with the ball path and the detected finish drawn on the video frame](docs/images/shot.jpg) |
+| **Report for the player** | **Placement and coaching priorities** |
+| ![First page of the PDF session report](docs/images/report.png) | ![Second page of the PDF report: goal zones, speed and training priorities](docs/images/report_breakdown.png) |
+
+The pictures are from one real session of mine (19 shots), analyzed automatically by version 3.10.0 and not corrected by hand.
+
+There are three ways to analyze a video: **Fully Automatic Analysis**, **Assisted review** (the application proposes, the coach corrects) and **Manual selection** (the coach marks everything; this is how I label ground truth). A **Live** mode that gives goal or miss 2 to 3 seconds after each kick exists, but it has only been tested on recorded files, never on a real phone or microphone.
+
+## How it works
+
+```mermaid
+flowchart LR
+    A[Video from a phone] --> B[Goal calibration<br/>four corners give the goal plane]
+    B --> C[Kick detection<br/>sound and picture must agree]
+    C --> D[Ball tracking<br/>from the kick to the goal]
+    D --> E[Outcome<br/>goal, miss, post or crossbar]
+    E --> F[Placement and speed<br/>position on the goal, distance over flight time]
+    F --> G[Results screen and PDF report]
+    G --> H[Coach review]
+```
+
+- **Goal calibration:** the four clicked corners and the real goal size (7.32 × 2.44 m, or a measured goal) map picture positions onto the goal.
+- **Kick detection:** the sound of the kick and the ball's movement in the picture are found separately and have to agree. This removes most false kicks.
+- **Outcome:** the ball's path is checked against the goal plane, the posts and the net.
+- **Speed:** the shooting distance divided by the flight time. It is an average speed and an estimate, not a radar reading.
+
+## Measured results
+
+I labelled 369 shots by hand in 29 videos (kick frame, outcome, placement, speed) and the application is scored against those labels on every change. Two of the videos are held out: they are never used for tuning.
+
+| Experimental analysis, 29 videos, 369 labelled shots | Older analysis | Current analysis (3.10.0) |
+|---|---|---|
+| Starting ball clicked: kicks found | 359 | 367 |
+| Starting ball clicked: false kicks | 0 | 1 |
+| Starting ball clicked: outcome exactly right | 294 (80%) | 338 (92%) |
+| Starting ball clicked: speed, median difference to my labelled speed | 21.6% | 11.8% |
+| No click at all: kicks found | 224 | 328 |
+| No click at all: false kicks | 20 | 4 |
+| No click at all: outcome exactly right | 180 (49%) | 301 (82%) |
+
+What these numbers are and are not:
+
+- Measured on my own computer against my own labels, on 2026-11-18. Nobody else has checked them.
+- All videos are from one indoor facility, filmed with an iPhone. Accuracy at other facilities, outdoors or with other cameras is not known.
+- 31 of the 369 shots are still wrong with the current analysis, mostly goal and miss mixed up on shots near the posts. That is why the review step exists.
+- The Live mode is not part of these numbers.
+
+## How it is built
+
+- **Human-led engineering with AI-assisted implementation and manual verification.** I set the requirements, recorded and labelled every video, measured the facility and decided what ships. AI coding tools wrote much of the code under my direction. Every change is checked against the labelled videos before I accept it.
+- **A benchmark gate.** A new analysis option starts switched off. One command runs the benchmark without and with it and prints PASS or FAIL. Options that do not pass stay off. Failed ideas are recorded too, with their numbers.
+- **953 automated tests** cover the analyzer, the screens, saving and the report.
+- **About 31,000 lines of Python** using OpenCV, NumPy, Pillow, ReportLab and Tk. No cloud service: the video never leaves the computer.
+
+## Using it
+
+1. Double-click the start file on Windows or macOS. The first start sets itself up; no commands to type.
+
+   ![Home screen](docs/images/home.png)
+
+2. Choose **Analyze a video**, click **Select video**, click the four goal corners, then **Confirm goal** and **Analyze video**.
+3. Read the results on screen or open the PDF report. Earlier sessions stay available under **Open saved results**.
+
+It runs on Windows and macOS with Python 3.11 to 3.14.
+
+## Source code and demonstration
+
+The source code is private. For a walkthrough of the code, a demonstration or access for review, contact [Andres Delascio](https://github.com/AndresDelascio).
+
+## Ownership and permitted use
+
+Soccer Shot Tracker is developed by Andres Delascio for AD Training Co.
+Original project software and documentation are proprietary. Viewing this repository
+or a project demonstration does not grant permission to copy, modify, redistribute,
+sell, or commercially use these materials. Written permission is required except
+where applicable law permits otherwise. See [the proprietary notice](LICENSE).
+
+Third-party components retain their own licenses. Athlete recordings and personal
+data remain subject to their owners' rights and applicable permissions.
+For licensing or collaboration inquiries, contact [Andres Delascio](https://github.com/AndresDelascio).
