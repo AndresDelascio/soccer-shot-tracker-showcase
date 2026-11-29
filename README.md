@@ -71,6 +71,8 @@ What these numbers are and are not:
 - 31 of the 369 shots are still wrong with the current analysis, mostly goal and miss mixed up on shots near the posts. That is why the review step exists.
 - The Live mode is not part of these numbers.
 
+Fitting the lens model to tape measurements cut the camera-distance error from 6-10% to within 1% (four tape-measured tests).
+
 ## How it is built
 
 - **Human-led engineering with AI-assisted implementation and manual verification.** I set the requirements, recorded and labelled every video, measured the facility and decided what ships. AI coding tools wrote much of the code under my direction. Every change is checked against the labelled videos before I accept it.
