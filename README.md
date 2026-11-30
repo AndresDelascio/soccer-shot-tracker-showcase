@@ -45,10 +45,15 @@ flowchart LR
     G --> H[Coach review]
 ```
 
-- **Goal calibration:** the four clicked corners and the real goal size (7.32 × 2.44 m, or a measured goal) map picture positions onto the goal.
-- **Kick detection:** the sound of the kick and the ball's movement in the picture are found separately and have to agree. This removes most false kicks.
-- **Outcome:** the ball's path is checked against the goal plane, the posts and the net.
-- **Speed:** the shooting distance divided by the flight time. It is an average speed and an estimate, not a radar reading.
+The steps below are in the order a video passes through them.
+
+1. **Goal calibration.** The four clicked corners and the real goal size (7.32 × 2.44 m, or a measured goal) map positions in the picture onto the face of the goal. *Why:* in or out and placement are then decided in metres on the goal, not in pixels.
+2. **Camera position.** From the goal corners, the shooting distance entered on the setup screen and a lens model of the phone (1x or 0.5x), the application estimates where the camera stands and where the starting ball should be. *Why:* the ball can then be found without a click.
+3. **Kick detection.** Peaks in the sound track and the ball's launch movement in the picture are found separately and have to agree. *Why:* sound alone hears other bangs and the picture alone sees players moving; together they remove most false kicks.
+4. **Ball tracking.** From each kick, the ball is followed frame by frame in the area between the shooter and the goal. Only positions that continue the same path and look like the same ball are kept. *Why:* it stops the track jumping to the kicker, a spare ball or the net.
+5. **Woodwork.** Near a post or the crossbar, a break in the ball's path (a sudden slowdown or bounce back) and the sound of the impact are checked together. *Why:* post and crossbar shots are the easiest to get wrong, and one cue alone is not reliable.
+6. **Outcome.** Goal or miss comes from where the ball first hits something near the goal and where it comes to rest, not only from the ball appearing inside the goal outline. *Why:* in a flat picture, a ball that goes wide can still look as if it is inside the goal.
+7. **Placement and speed.** The point where the ball reaches the goal gives the zone. Speed is the shooting distance divided by the flight time. *Why:* the coach wants both, but the speed is an average and an estimate, not a radar reading.
 
 ## Measured results
 
