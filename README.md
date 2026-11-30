@@ -75,7 +75,7 @@ Fitting the lens model to tape measurements cut the camera-distance error from 6
 
 ## How it is built
 
-- **Human-led engineering with AI-assisted implementation and manual verification.** I set the requirements, recorded and labelled every video, measured the facility and decided what ships. AI coding tools wrote much of the code under my direction. Every change is checked against the labelled videos before I accept it.
+- **Requirements and verification.** I set the requirements, recorded and labelled every video, measured the facility and decided what ships. Every change is checked against the labelled videos before it is accepted.
 - **A benchmark gate.** A new analysis option starts switched off. One command runs the benchmark without and with it and prints PASS or FAIL. Options that do not pass stay off. Failed ideas are recorded too, with their numbers.
 - **953 automated tests** cover the analyzer, the screens, saving and the report.
 - **About 31,000 lines of Python** using OpenCV, NumPy, Pillow, ReportLab and Tk. No cloud service: the video never leaves the computer.
