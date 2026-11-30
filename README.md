@@ -89,6 +89,15 @@ I fitted the phone's lens model to four tape measurements (tripod to the near po
 - **953 automated tests** cover the analyzer, the screens, saving and the report.
 - **About 31,000 lines of Python** using OpenCV, NumPy, Pillow, ReportLab and Tk. No cloud service: the video never leaves the computer.
 
+## How it is tested
+
+Counted in the private repository on 2026-11-30:
+
+- **91 test files** in three groups: the recorded-video analyzer, review and PDF report (68 files); the desktop screens, start-up and packaging (21); and small checks that run anywhere (2). The last full run on my computer passed 953 tests.
+- **Continuous integration** is set up to run the tests on Ubuntu, Windows and macOS with Python 3.12, and on Windows with Python 3.14. On Linux the screen tests run on a virtual display. On Windows and macOS the double-click start files are checked too, and a separate job builds the release package. GitHub CI is not running at the moment, so the latest results are from my own computer.
+- **The benchmark gate fails** if any kick found without the new option is lost with it, if false kicks go up in any group of videos, if correct outcomes go down in any group, or if any video errors or has a result on one side only. A verdict belongs to one committed version of the code.
+- **How a change is accepted.** An option that passes the gate can join the Experimental analysis. It becomes a default only when I decide. Before a release the full test suite runs and the release package is built and checked. I decide what is merged and released.
+
 ## Using it
 
 1. Double-click the start file on Windows or macOS. The first start sets itself up; no commands to type.
