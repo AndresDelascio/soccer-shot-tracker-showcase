@@ -52,7 +52,11 @@ flowchart LR
 
 ## Measured results
 
-I labelled 369 shots by hand in 29 videos (kick frame, outcome, placement, speed) and the application is scored against those labels on every change. Two of the videos are held out: they are never used for tuning.
+I labelled 369 shots by hand in 29 videos (kick frame, outcome, placement, speed) and the application is scored against those labels on every change. The speed label is computed from my labels, not measured with a radar, so the speed row compares two estimates.
+
+27 of the 29 videos (344 of the 369 shots) were also used to tune the analysis. The table is therefore an in-sample result: it shows how well the analysis fits the videos it was tuned on, not how it will do on new footage. The other two videos (25 shots) are held out and never used for tuning. On those, with the starting ball clicked, the current analysis found 25 of 25 kicks and got 22 of 25 outcomes right (88%). 25 shots is a small sample.
+
+All numbers are for the **Experimental analysis** setting, which the **Facility test** box on the setup screen also switches on. "Older analysis" is that setting without the New outcome engine; "current" is with it.
 
 | Experimental analysis, 29 videos, 369 labelled shots | Older analysis | Current analysis (3.10.0) |
 |---|---|---|
