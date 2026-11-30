@@ -18,7 +18,7 @@ I coach soccer and I am a mechanical engineering graduate. Players and coaches u
 ## What it does
 
 1. **You pick a video** recorded on a phone or camera, click the four corners of the goal and, if you can, click the ball before the first shot. Without that click the application estimates where the ball starts, and it finds fewer kicks (see [Measured results](#measured-results)).
-2. **The application finds every kick**, follows the ball and decides the outcome: goal, miss or post/crossbar.
+2. **The application finds the kicks**, follows the ball and decides the outcome: goal or off target, and whether the ball hit a post or the crossbar (woodwork). A woodwork shot still counts as a goal or a miss, so the results show it as "woodwork - goal" or "woodwork - miss".
 3. **You get the results**: a shot table, a map of the goal with every shot on it, the picture of each shot, a speed estimate and a PDF report for the player.
 4. **The coach reviews.** The screen opens on the shots the application is least sure about, so checking a session takes minutes.
 
