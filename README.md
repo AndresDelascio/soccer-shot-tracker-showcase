@@ -17,7 +17,7 @@ I coach soccer and I am a mechanical engineering graduate. Players and coaches u
 
 ## What it does
 
-1. **You pick a video** recorded on a phone or camera and click the four corners of the goal.
+1. **You pick a video** recorded on a phone or camera, click the four corners of the goal and, if you can, click the ball before the first shot. Without that click the application estimates where the ball starts, and it finds fewer kicks (see [Measured results](#measured-results)).
 2. **The application finds every kick**, follows the ball and decides the outcome: goal, miss or post/crossbar.
 3. **You get the results**: a shot table, a map of the goal with every shot on it, the picture of each shot, a speed estimate and a PDF report for the player.
 4. **The coach reviews.** The screen opens on the shots the application is least sure about, so checking a session takes minutes.
@@ -30,7 +30,7 @@ I coach soccer and I am a mechanical engineering graduate. Players and coaches u
 
 The pictures are from one real session of mine (19 shots), analyzed automatically by version 3.10.0 and not corrected by hand.
 
-There are three ways to analyze a video: **Fully Automatic Analysis**, **Assisted review** (the application proposes, the coach corrects) and **Manual selection** (the coach marks everything; this is how I label ground truth). A **Live** mode that gives goal or miss 2 to 3 seconds after each kick exists, but it has only been tested on recorded files, never on a real phone or microphone.
+There are three ways to analyze a recorded video: **Fully Automatic Analysis**, **Assisted review** (the application proposes, the coach corrects) and **Manual selection** (the coach marks everything; this is how I label ground truth). The home screen also has two **Live** modes: **Live Shot Tracker (new)**, which gives goal or miss 2 to 3 seconds after each kick, and the older **Live Real-Time Shot Tracker**. They exist, but they have only been tested on recorded files, never on a real phone or microphone.
 
 ## How it works
 
@@ -86,8 +86,8 @@ Fitting the lens model to tape measurements cut the camera-distance error from 6
 
    ![Home screen](docs/images/home.png)
 
-2. Choose **Analyze a video**, click **Select video**, click the four goal corners, then **Confirm goal** and **Analyze video**.
-3. Read the results on screen or open the PDF report. Earlier sessions stay available under **Open saved results**.
+2. Choose **Analyze a video**, click **Select video**, click the four goal corners, then **Confirm goal**. Click the starting ball if you can, then **Analyze video**.
+3. Read the results on screen or open the PDF report. Earlier sessions are listed under **Recent sessions** on the home screen: **Open selected session** opens one again and **Open results folder** shows the saved files.
 
 It runs on Windows and macOS with Python 3.11 to 3.14.
 
