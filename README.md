@@ -17,8 +17,8 @@ I coach soccer and I am a mechanical engineering graduate. Players and coaches u
 
 ## What it does
 
-1. **You pick a video** recorded on a phone or camera and click the four corners of the goal.
-2. **The application finds every kick**, follows the ball and decides the outcome: goal, miss or post/crossbar.
+1. **You pick a video** recorded on a phone or camera, click the four corners of the goal and, if you can, click the ball before the first shot. Without that click the application estimates where the ball starts, and it finds fewer kicks (see [Measured results](#measured-results)).
+2. **The application finds the kicks**, follows the ball and decides the outcome: goal or off target, and whether the ball hit a post or the crossbar (woodwork). A woodwork shot still counts as a goal or a miss, so the results show it as "woodwork - goal" or "woodwork - miss".
 3. **You get the results**: a shot table, a map of the goal with every shot on it, the picture of each shot, a speed estimate and a PDF report for the player.
 4. **The coach reviews.** The screen opens on the shots the application is least sure about, so checking a session takes minutes.
 
@@ -30,7 +30,7 @@ I coach soccer and I am a mechanical engineering graduate. Players and coaches u
 
 The pictures are from one real session of mine (19 shots), analyzed automatically by version 3.10.0 and not corrected by hand.
 
-There are three ways to analyze a video: **Fully Automatic Analysis**, **Assisted review** (the application proposes, the coach corrects) and **Manual selection** (the coach marks everything; this is how I label ground truth). A **Live** mode that gives goal or miss 2 to 3 seconds after each kick exists, but it has only been tested on recorded files, never on a real phone or microphone.
+There are three ways to analyze a recorded video: **Fully Automatic Analysis**, **Assisted review** (the application proposes, the coach corrects) and **Manual selection** (the coach marks everything; this is how I label ground truth). The home screen also has two **Live** modes: **Live Shot Tracker (new)**, which gives goal or miss 2 to 3 seconds after each kick, and the older **Live Real-Time Shot Tracker**. They exist, but they have only been tested on recorded files, never on a real phone or microphone.
 
 ## How it works
 
@@ -45,14 +45,23 @@ flowchart LR
     G --> H[Coach review]
 ```
 
-- **Goal calibration:** the four clicked corners and the real goal size (7.32 × 2.44 m, or a measured goal) map picture positions onto the goal.
-- **Kick detection:** the sound of the kick and the ball's movement in the picture are found separately and have to agree. This removes most false kicks.
-- **Outcome:** the ball's path is checked against the goal plane, the posts and the net.
-- **Speed:** the shooting distance divided by the flight time. It is an average speed and an estimate, not a radar reading.
+The steps below are in the order a video passes through them.
+
+1. **Goal calibration.** The four clicked corners and the real goal size (7.32 × 2.44 m, or a measured goal) map positions in the picture onto the face of the goal. *Why:* in or out and placement are then decided in metres on the goal, not in pixels.
+2. **Camera position.** From the goal corners, the shooting distance entered on the setup screen and a lens model of the phone (1x or 0.5x), the application estimates where the camera stands and where the starting ball should be. *Why:* the ball can then be found without a click.
+3. **Kick detection.** Peaks in the sound track and the ball's launch movement in the picture are found separately and have to agree. *Why:* sound alone hears other bangs and the picture alone sees players moving; together they remove most false kicks.
+4. **Ball tracking.** From each kick, the ball is followed frame by frame in the area between the shooter and the goal. Only positions that continue the same path and look like the same ball are kept. *Why:* it stops the track jumping to the kicker, a spare ball or the net.
+5. **Woodwork.** Near a post or the crossbar, a break in the ball's path (a sudden slowdown or bounce back) and the sound of the impact are checked together. *Why:* post and crossbar shots are the easiest to get wrong, and one cue alone is not reliable.
+6. **Outcome.** Goal or miss comes from where the ball first hits something near the goal and where it comes to rest, not only from the ball appearing inside the goal outline. *Why:* in a flat picture, a ball that goes wide can still look as if it is inside the goal.
+7. **Placement and speed.** The point where the ball reaches the goal gives the zone. Speed is the shooting distance divided by the flight time. *Why:* the coach wants both, but the speed is an average and an estimate, not a radar reading.
 
 ## Measured results
 
-I labelled 369 shots by hand in 29 videos (kick frame, outcome, placement, speed) and the application is scored against those labels on every change. Two of the videos are held out: they are never used for tuning.
+I labelled 369 shots by hand in 29 videos (kick frame, outcome, placement, speed) and the application is scored against those labels on every change. The speed label is computed from my labels, not measured with a radar, so the speed row compares two estimates.
+
+27 of the 29 videos (344 of the 369 shots) were also used to tune the analysis. The table is therefore an in-sample result: it shows how well the analysis fits the videos it was tuned on, not how it will do on new footage. The other two videos (25 shots) are held out and never used for tuning. On those, with the starting ball clicked, the current analysis found 25 of 25 kicks and got 22 of 25 outcomes right (88%). 25 shots is a small sample.
+
+All numbers are for the **Experimental analysis** setting, which the **Facility test** box on the setup screen also switches on. "Older analysis" is that setting without the New outcome engine; "current" is with it.
 
 | Experimental analysis, 29 videos, 369 labelled shots | Older analysis | Current analysis (3.10.0) |
 |---|---|---|
@@ -71,7 +80,7 @@ What these numbers are and are not:
 - 31 of the 369 shots are still wrong with the current analysis, mostly goal and miss mixed up on shots near the posts. That is why the review step exists.
 - The Live mode is not part of these numbers.
 
-Fitting the lens model to tape measurements cut the camera-distance error from 6-10% to within 1% (four tape-measured tests).
+I fitted the phone's lens model to four tape measurements (tripod to the near post). Before the fit, the camera-distance estimate was 6-10% short on all four; after it, it is within 1% of the same four. That shows how well the fit matches the data it was made from. It has not been checked on new tape measurements.
 
 ## How it is built
 
@@ -80,14 +89,23 @@ Fitting the lens model to tape measurements cut the camera-distance error from 6
 - **953 automated tests** cover the analyzer, the screens, saving and the report.
 - **About 31,000 lines of Python** using OpenCV, NumPy, Pillow, ReportLab and Tk. No cloud service: the video never leaves the computer.
 
+## How it is tested
+
+Counted in the private repository on 2026-11-30:
+
+- **91 test files** in three groups: the recorded-video analyzer, review and PDF report (68 files); the desktop screens, start-up and packaging (21); and small checks that run anywhere (2). The last full run on my computer passed 953 tests.
+- **Continuous integration** is set up to run the tests on Ubuntu, Windows and macOS with Python 3.12, and on Windows with Python 3.14. On Linux the screen tests run on a virtual display. On Windows and macOS the double-click start files are checked too, and a separate job builds the release package. GitHub CI is not running at the moment, so the latest results are from my own computer.
+- **The benchmark gate fails** if any kick found without the new option is lost with it, if false kicks go up in any group of videos, if correct outcomes go down in any group, or if any video errors or has a result on one side only. A verdict belongs to one committed version of the code.
+- **How a change is accepted.** An option that passes the gate can join the Experimental analysis. It becomes a default only when I decide. Before a release the full test suite runs and the release package is built and checked. I decide what is merged and released.
+
 ## Using it
 
 1. Double-click the start file on Windows or macOS. The first start sets itself up; no commands to type.
 
    ![Home screen](docs/images/home.png)
 
-2. Choose **Analyze a video**, click **Select video**, click the four goal corners, then **Confirm goal** and **Analyze video**.
-3. Read the results on screen or open the PDF report. Earlier sessions stay available under **Open saved results**.
+2. Choose **Analyze a video**, click **Select video**, click the four goal corners, then **Confirm goal**. Click the starting ball if you can, then **Analyze video**.
+3. Read the results on screen or open the PDF report. Earlier sessions are listed under **Recent sessions** on the home screen: **Open selected session** opens one again and **Open results folder** shows the saved files.
 
 It runs on Windows and macOS with Python 3.11 to 3.14.
 
