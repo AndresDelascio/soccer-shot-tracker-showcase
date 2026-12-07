@@ -98,21 +98,20 @@ All numbers are for the **Experimental analysis** setting, which the **Facility 
 - The lens fit was checked only on the four measurements it was fitted to.
 - The two Live modes have only been tested on recorded files, never on a real phone or microphone, and are not part of these numbers.
 
-## How it is built
+## Engineering approach
 
-- **Requirements and verification.** I set the requirements, recorded and labelled every video, measured the facility and decided what ships. Every change is checked against the labelled videos before it is accepted.
-- **A benchmark gate.** A new analysis option starts switched off. One command runs the benchmark without and with it and prints PASS or FAIL. Options that do not pass stay off. Failed ideas are recorded too, with their numbers.
-- **953 automated tests** cover the analyzer, the screens, saving and the report.
-- **About 31,000 lines of Python** using OpenCV, NumPy, Pillow, ReportLab and Tk. No cloud service: the video never leaves the computer.
+- **Ground truth.** Every change is checked against the 369 labelled shots before it is accepted.
+- **A benchmark gate.** A new analysis option starts switched off. One command runs the benchmark without and with it and prints PASS or FAIL. It fails if:
+  - any kick found without the new option is lost with it,
+  - false kicks go up in any group of videos,
+  - correct outcomes go down in any group,
+  - any video errors or has a result on one side only.
 
-## How it is tested
-
-Counted in the private repository on 2026-11-30:
-
-- **91 test files** in three groups: the recorded-video analyzer, review and PDF report (68 files); the desktop screens, start-up and packaging (21); and small checks that run anywhere (2). The last full run on my computer passed 953 tests.
-- **Continuous integration** is set up to run the tests on Ubuntu, Windows and macOS with Python 3.12, and on Windows with Python 3.14. On Linux the screen tests run on a virtual display. On Windows and macOS the double-click start files are checked too, and a separate job builds the release package. GitHub CI is not running at the moment, so the latest results are from my own computer.
-- **The benchmark gate fails** if any kick found without the new option is lost with it, if false kicks go up in any group of videos, if correct outcomes go down in any group, or if any video errors or has a result on one side only. A verdict belongs to one committed version of the code.
-- **How a change is accepted.** An option that passes the gate can join the Experimental analysis. It becomes a default only when I decide. Before a release the full test suite runs and the release package is built and checked. I decide what is merged and released.
+  A verdict belongs to one committed version of the code. Options that do not pass stay off. Failed ideas are recorded too, with their numbers.
+- **How a change is accepted.** An option that passes the gate can join the Experimental analysis. It becomes a default only when I decide. Before a release the full test suite runs and the release package is built and checked.
+- **Automated tests.** Counted in the private repository on 2026-11-30: 953 tests in 91 files, covering the recorded-video analyzer, review and PDF report (68 files), the desktop screens, start-up and packaging (21), and small checks that run anywhere (2). The last full run on my computer passed all 953.
+- **Continuous integration** is set up to run the tests on Ubuntu, Windows and macOS with Python 3.12, and on Windows with Python 3.14; on Linux the screen tests run on a virtual display, on Windows and macOS the double-click start files are checked too, and a separate job builds the release package. It is not running at the moment, so the latest results are from my own computer.
+- **Stack.** About 31,000 lines of Python using OpenCV, NumPy, Pillow, ReportLab and Tk. No cloud service: the video never leaves the computer.
 
 ## Using it
 
