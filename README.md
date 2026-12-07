@@ -1,15 +1,24 @@
 # Soccer Shot Tracker
 
-Soccer Shot Tracker is a desktop application that watches a video of a shooting session and reports every shot: goal or miss, where it crossed the goal, and how fast it was.
+Desktop application (Python, OpenCV) that watches a video of a soccer shooting session and reports every shot: goal or miss, where it crossed the goal, and how fast it was.
 
-![Results screen: every shot of a session with its outcome, placement on the goal and speed](docs/images/results.png)
+**Private source, public write-up.** This repository describes what the application does, how it works and what was measured. The source code is in a private repository. Proprietary software, see [ownership and permitted use](#ownership-and-permitted-use).
 
-**Version 3.10.0** · Python, OpenCV, NumPy · Windows and macOS · 953 automated tests
+Version 3.10.0 · Python, OpenCV, NumPy · Windows and macOS · Jump to: [Measured results](#measured-results) · [How it works](#how-it-works) · [Limits](#limits) · [Demonstration](#source-code-and-demonstration)
 
-Copyright © 2026 Andres Delascio. All rights reserved. Proprietary software.
-See [ownership and permitted use](#ownership-and-permitted-use) and [terms](LICENSE).
+![Results screen for one real 19-shot session: each shot with its outcome, placement on the goal and speed, all marked for review](docs/images/results.png)
 
-This repository is the showcase: what the application does, how it works and what was measured. The source code is in a private repository.
+*Results screen for one real 19-shot session: automatic proposals before coach review.*
+
+**Result.** Scored against 369 shots I labelled by hand in 29 videos, with the starting ball clicked: 338 outcomes (92%) exactly right, and speed within a median 11.8% of my labelled speed. 27 of the 29 videos were also used to tune the analysis, so this is an in-sample result. On the 2 videos held out from tuning (25 shots), 22 of 25 outcomes were right (88%), a small sample. One facility, one iPhone, my own labels, not checked by anyone else. Details in [Measured results](#measured-results).
+
+**What this shows**
+
+- **Camera calibration.** Four clicked goal corners map the picture onto the goal plane, so in or out and placement are decided in metres. The phone's lens model was fitted to four tape measurements.
+- **Measurement and validation.** Hand-labelled ground truth, a held-out set, and the in-sample limit stated next to every result.
+- **Acceptance testing.** A pass/fail benchmark gate runs before any analysis change is accepted, backed by an automated test suite.
+
+**My part.** I set the requirements, recorded and labelled every video, measured the facility and decide what ships.
 
 ## Why I built it
 
