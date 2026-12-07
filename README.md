@@ -35,15 +35,25 @@ There are three ways to analyze a recorded video: **Fully Automatic Analysis**, 
 ## How it works
 
 ```mermaid
-flowchart LR
-    A[Video from a phone] --> B[Goal calibration<br/>four corners give the goal plane]
-    B --> C[Kick detection<br/>sound and picture must agree]
+flowchart TD
+    A[Video from a phone] --> S[Sound track<br/>peaks]
+    A --> B[Goal calibration<br/>four corners give the goal plane]
+    B --> P[Camera position and starting ball<br/>from corners, distance and lens model, or a click]
+    P --> M[Picture<br/>ball launch movement]
+    S --> C[Kick detection<br/>sound and picture must agree]
+    M --> C
     C --> D[Ball tracking<br/>from the kick to the goal]
-    D --> E[Outcome<br/>goal, miss, post or crossbar]
+    D --> W[Woodwork check<br/>break in the path and impact sound]
+    S -.-> W
+    W --> E[Outcome<br/>goal or miss]
     E --> F[Placement and speed<br/>position on the goal, distance over flight time]
     F --> G[Results screen and PDF report]
     G --> H[Coach review]
+    classDef scored fill:#dbeafe,stroke:#2563eb,color:#191919
+    class C,E,F scored
 ```
+
+Shaded: the stages scored against my hand labels (kicks found, outcome, speed).
 
 The steps below are in the order a video passes through them.
 
