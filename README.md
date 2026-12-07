@@ -59,28 +59,44 @@ The steps below are in the order a video passes through them.
 
 I labelled 369 shots by hand in 29 videos (kick frame, outcome, placement, speed) and the application is scored against those labels on every change. The speed label is computed from my labels, not measured with a radar, so the speed row compares two estimates.
 
-27 of the 29 videos (344 of the 369 shots) were also used to tune the analysis. The table is therefore an in-sample result: it shows how well the analysis fits the videos it was tuned on, not how it will do on new footage. The other two videos (25 shots) are held out and never used for tuning. On those, with the starting ball clicked, the current analysis found 25 of 25 kicks and got 22 of 25 outcomes right (88%). 25 shots is a small sample.
+27 of the 29 videos (344 of the 369 shots) were also used to tune the analysis. The tables below are therefore an in-sample result (in-sample: the same videos were used to tune the analysis): they show how well the analysis fits the videos it was tuned on, not how it will do on new footage. The other two videos (25 shots) are held out and never used for tuning.
+
+![Bar chart of outcomes exactly right. Ball clicked: older 80%, current 92%. No click: older 49%, current 82%. Held-out videos, ball clicked, current: 22 of 25, 88%, small sample](docs/images/benchmark.svg)
+
+*Drawn from the tables below. Measured on 2026-11-18 against my own labels.*
+
+**Starting ball clicked** (29 videos, 369 labelled shots)
+
+| | Older analysis | Current analysis (3.10.0) |
+|---|---|---|
+| Kicks found | 359 | 367 |
+| False kicks | 0 | 1 |
+| Outcome exactly right | 294 (80%) | 338 (92%) |
+| Speed, median difference to my labelled speed | 21.6% | 11.8% |
+
+**No click at all** (same 369 shots; the application estimates where the ball starts)
+
+| | Older analysis | Current analysis (3.10.0) |
+|---|---|---|
+| Kicks found | 224 | 328 |
+| False kicks | 20 | 4 |
+| Outcome exactly right | 180 (49%) | 301 (82%) |
+
+**Held out from tuning** (2 videos, 25 shots, starting ball clicked, current analysis): 25 of 25 kicks found, 22 of 25 outcomes right (88%). 25 shots is a small sample.
 
 All numbers are for the **Experimental analysis** setting, which the **Facility test** box on the setup screen also switches on. "Older analysis" is that setting without the New outcome engine; "current" is with it.
 
-| Experimental analysis, 29 videos, 369 labelled shots | Older analysis | Current analysis (3.10.0) |
-|---|---|---|
-| Starting ball clicked: kicks found | 359 | 367 |
-| Starting ball clicked: false kicks | 0 | 1 |
-| Starting ball clicked: outcome exactly right | 294 (80%) | 338 (92%) |
-| Starting ball clicked: speed, median difference to my labelled speed | 21.6% | 11.8% |
-| No click at all: kicks found | 224 | 328 |
-| No click at all: false kicks | 20 | 4 |
-| No click at all: outcome exactly right | 180 (49%) | 301 (82%) |
+**Lens fit.** I fitted the phone's lens model to four tape measurements (tripod to the near post). Before the fit, the camera-distance estimate was 6-10% short on all four; after it, it is within 1% of the same four. That shows how well the fit matches the data it was made from. It has not been checked on new tape measurements.
 
-What these numbers are and are not:
+## Limits
 
 - Measured on my own computer against my own labels, on 2026-11-18. Nobody else has checked them.
+- In-sample: 27 of the 29 videos were used for tuning. The only held-out result is 25 shots.
 - All videos are from one indoor facility, filmed with an iPhone. Accuracy at other facilities, outdoors or with other cameras is not known.
+- Speed is the shooting distance divided by the flight time: an average and an estimate, not a radar reading. The speed label is computed the same way from my labels.
 - 31 of the 369 shots are still wrong with the current analysis, mostly goal and miss mixed up on shots near the posts. That is why the review step exists.
-- The Live mode is not part of these numbers.
-
-I fitted the phone's lens model to four tape measurements (tripod to the near post). Before the fit, the camera-distance estimate was 6-10% short on all four; after it, it is within 1% of the same four. That shows how well the fit matches the data it was made from. It has not been checked on new tape measurements.
+- The lens fit was checked only on the four measurements it was fitted to.
+- The two Live modes have only been tested on recorded files, never on a real phone or microphone, and are not part of these numbers.
 
 ## How it is built
 
