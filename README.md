@@ -22,15 +22,21 @@ I coach soccer and I am a mechanical engineering graduate. Players and coaches u
 3. **You get the results**: a shot table, a map of the goal with every shot on it, the picture of each shot, a speed estimate and a PDF report for the player.
 4. **The coach reviews.** The screen opens on the shots the application is least sure about, so checking a session takes minutes.
 
-| Set up a video | Every shot is tracked |
+![Setup screen: the four goal corners clicked on the first frame and the estimated starting ball](docs/images/setup.png)
+
+*Setup: the four goal corners are clicked, and the application estimates where the starting ball is.*
+
+![Shot 7 of the session: the ball path in red from the kick to the goal and the detected finish as a green ring](docs/images/shot.jpg)
+
+*Shot 7 of the same session: ball path (red) and detected finish (green ring), as the application drew them.*
+
+| Report for the player | Placement and coaching priorities |
 |---|---|
-| ![Setup screen with the goal outline and the starting ball](docs/images/setup.png) | ![A shot with the ball path and the detected finish drawn on the video frame](docs/images/shot.jpg) |
-| **Report for the player** | **Placement and coaching priorities** |
-| ![First page of the PDF session report](docs/images/report.png) | ![Second page of the PDF report: goal zones, speed and training priorities](docs/images/report_breakdown.png) |
+| ![First page of the PDF session report: totals, conversion, average speed and a shot placement map](docs/images/report.png) | ![Second page of the PDF report: goal zones, speed per shot and training priorities](docs/images/report_breakdown.png) |
 
-The pictures are from one real session of mine (19 shots), analyzed automatically by version 3.10.0 and not corrected by hand.
+All screens and report pages are real output from one real session of mine (19 shots), analyzed automatically by version 3.10.0 and not corrected by hand.
 
-There are three ways to analyze a recorded video: **Fully Automatic Analysis**, **Assisted review** (the application proposes, the coach corrects) and **Manual selection** (the coach marks everything; this is how I label ground truth). The home screen also has two **Live** modes: **Live Shot Tracker (new)**, which gives goal or miss 2 to 3 seconds after each kick, and the older **Live Real-Time Shot Tracker**. They exist, but they have only been tested on recorded files, never on a real phone or microphone.
+There are three ways to analyze a recorded video: **Fully Automatic Analysis**, **Assisted review** (the application proposes, the coach corrects) and **Manual selection** (the coach marks everything; this is how I label ground truth). The home screen also has two **Live** modes: **Live Shot Tracker (new)**, which gives goal or miss 2 to 3 seconds after each kick, and the older **Live Real-Time Shot Tracker**. Both are experimental, see [Limits](#limits).
 
 ## How it works
 
@@ -127,7 +133,9 @@ All numbers are for the **Experimental analysis** setting, which the **Facility 
 
 1. Double-click the start file on Windows or macOS. The first start sets itself up; no commands to type.
 
-   ![Home screen](docs/images/home.png)
+   ![Home screen: analyze a recorded video, two experimental Live modes, and the list of recent sessions](docs/images/home.png)
+
+   *Home screen. The Live modes are experimental and tested only on recorded files.*
 
 2. Choose **Analyze a video**, click **Select video**, click the four goal corners, then **Confirm goal**. Click the starting ball if you can, then **Analyze video**.
 3. Read the results on screen or open the PDF report. Earlier sessions are listed under **Recent sessions** on the home screen: **Open selected session** opens one again and **Open results folder** shows the saved files.
