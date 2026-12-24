@@ -163,6 +163,6 @@ or a project demonstration does not grant permission to copy, modify, redistribu
 sell, or commercially use these materials. Written permission is required except
 where applicable law permits otherwise. See [the proprietary notice](LICENSE).
 
-Third-party components retain their own licenses. Athlete recordings and personal
+Third-party components retain their own licences. Athlete recordings and personal
 data remain subject to their owners' rights and applicable permissions.
 For licensing or collaboration inquiries, contact [Andres Delascio](https://github.com/AndresDelascio).
