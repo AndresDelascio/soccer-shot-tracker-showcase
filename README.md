@@ -6,9 +6,9 @@ Desktop application (Python, OpenCV) that watches a video of a soccer shooting s
 
 Version 3.10.0 · Python, OpenCV, NumPy · Windows and macOS · Jump to: [Measured results](#measured-results) · [How it works](#how-it-works) · [Limits](#limits) · [Demonstration](#source-code-and-demonstration)
 
-![Results screen for one real 19-shot session: each shot with its outcome, placement on the goal and speed, all marked for review](docs/images/results.png)
+![One real shot: the ball path in red from the kick to the goal and the detected finish as a green ring](docs/images/shot.jpg)
 
-*Results screen for one real 19-shot session: automatic proposals before coach review.*
+*One shot from a real 19-shot session: ball path (red) and detected finish (green ring), as the application drew them.*
 
 **Result.** Scored against 369 shots I labelled by hand in 29 videos, with the starting ball clicked: 338 outcomes (92%) exactly right, and speed within a median 11.8% of my labelled speed. 27 of the 29 videos were also used to tune the analysis, so this is an in-sample result. On the 2 videos held out from tuning (25 shots), 22 of 25 outcomes were right (88%), a small sample. One facility, one iPhone, my own labels, not checked by anyone else. Details in [Measured results](#measured-results).
 
@@ -18,7 +18,7 @@ Version 3.10.0 · Python, OpenCV, NumPy · Windows and macOS · Jump to: [Measur
 - **Measurement and validation.** Hand-labelled ground truth, a held-out set, and the in-sample limit stated next to every result.
 - **Acceptance testing.** A pass/fail benchmark gate runs before any analysis change is accepted, backed by an automated test suite.
 
-**My part.** I set the requirements, recorded and labelled every video, measured the facility and decide what ships.
+**My part.** I set the requirements, recorded and labelled every video, measured the facility and decide what ships. Five other coaches use it.
 
 ## Why I built it
 
@@ -35,9 +35,9 @@ I coach soccer and I am a mechanical engineering graduate. Players and coaches u
 
 *Setup: the four goal corners are clicked, and the application estimates where the starting ball is.*
 
-![Shot 7 of the session: the ball path in red from the kick to the goal and the detected finish as a green ring](docs/images/shot.jpg)
+![Results screen for one real 19-shot session: each shot with its outcome, placement on the goal and speed, all marked for review](docs/images/results.png)
 
-*Shot 7 of the same session: ball path (red) and detected finish (green ring), as the application drew them.*
+*Results screen for the same 19-shot session: automatic proposals before coach review.*
 
 | Report for the player | Placement and coaching priorities |
 |---|---|
@@ -153,7 +153,7 @@ It runs on Windows and macOS with Python 3.11 to 3.14.
 
 ## Source code and demonstration
 
-The source code is private. For a walkthrough of the code, a demonstration or access for review, contact [Andres Delascio](https://github.com/AndresDelascio).
+The source code is private. For a walkthrough of the code, a demonstration or access for review, contact [Andres Delascio on LinkedIn](https://www.linkedin.com/in/andres-delascio-6b577220a).
 
 ## Ownership and permitted use
 
@@ -165,4 +165,4 @@ where applicable law permits otherwise. See [the proprietary notice](LICENSE).
 
 Third-party components retain their own licences. Athlete recordings and personal
 data remain subject to their owners' rights and applicable permissions.
-For licensing or collaboration inquiries, contact [Andres Delascio](https://github.com/AndresDelascio).
+For licensing or collaboration inquiries, contact [Andres Delascio on LinkedIn](https://www.linkedin.com/in/andres-delascio-6b577220a).
